@@ -1,9 +1,7 @@
 package rpg;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public abstract class Hero extends GameCharacter {
 
@@ -48,9 +46,18 @@ public abstract class Hero extends GameCharacter {
         inventory.add(item);
     }
 
-    public void useItem(String name) {
+    public  boolean hasItem(String name) {
         for (Usable item : inventory) {
             if (item.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void useItem(String name) {
+        for (Usable item : inventory) {
+            if (hasItem(name)) {
                 item.use(this);
                 inventory.remove(item);
                 return;

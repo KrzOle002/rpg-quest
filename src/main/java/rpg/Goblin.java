@@ -20,8 +20,4 @@ public class Goblin extends Monster {
         super.takeDamage(damage);
     }
 
-    @Override
-    protected int calculateDamage() {
-        return getStrength();
-    }
 }

@@ -8,5 +8,6 @@ public class Troll extends Monster implements Regenerating {
     @Override
     public void regenerate() {
         heal(5);
+        System.out.println( this.getName() + " leczy się za 5 HP" );
     }
 }
