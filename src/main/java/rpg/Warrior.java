@@ -22,4 +22,9 @@ public class Warrior extends Hero {
                 this.getName() + " atakuje " + target.getName() + " za " + damage + " obrażeń!");
     }
 
+    @Override
+    protected int calculateDamage() {
+        return 0;
+    }
+
 }

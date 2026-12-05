@@ -1,6 +1,6 @@
 package rpg;
 
-public class Mage extends Hero {
+public class Mage extends Hero implements Regenerating {
 
     private static final int SPELL_COST = 10;
     private int mana = 30;
@@ -23,5 +23,17 @@ public class Mage extends Hero {
         target.takeDamage(damage);
         System.out.println(
                 this.getName() + " atakuje " + target.getName() + " za " + damage + " obrażeń!");
+    }
+
+
+
+    @Override
+    protected int calculateDamage() {
+        return 0;
+    }
+
+    @Override
+    public void regenerate() {
+        mana = Math.min(mana + 5, 30);
     }
 }

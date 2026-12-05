@@ -1,6 +1,6 @@
 package rpg;
 
-public class GameCharacter {
+public abstract class GameCharacter {
     private final String name;
     private int lifePoints;
     private final int strength;
@@ -35,10 +35,12 @@ public class GameCharacter {
     }
 
     public void attack(GameCharacter target) {
-        target.takeDamage(strength);
+        target.calculateDamage();
         System.out.println(
                 this.getName() + " atakuje " + target.getName() + " za " + strength + " obrażeń!");
     }
+
+    protected abstract int calculateDamage();
 
     public void heal(int amount) {
         if (amount < 0) {

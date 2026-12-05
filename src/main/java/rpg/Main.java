@@ -10,7 +10,6 @@ public class Main {
 
         List<Hero> party = new ArrayList<>();
 
-
         Hero aragorn = new Warrior("Aragorn", 100, 12);
         Hero gandalf = new Mage("Gandalf", 100, 12);
 

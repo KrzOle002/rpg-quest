@@ -1,13 +1,14 @@
 package rpg;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-public class Hero extends GameCharacter {
+public abstract class Hero extends GameCharacter {
 
     private int experience = 0;
-    private final Map<String, Integer> inventory = new HashMap<>();
-
+    private final List<Usable> inventory = new ArrayList<>();
 
     public Hero(String name, int lifePoints, int strength) {
         super(name, lifePoints, strength);
@@ -31,7 +32,9 @@ public class Hero extends GameCharacter {
             }
             System.out.println(this);
             System.out.println(monster);
-
+            if (monster instanceof Regenerating r) {
+                r.regenerate();
+            }
             round++;
         }
         if (this.isAlive()) {
@@ -49,7 +52,7 @@ public class Hero extends GameCharacter {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Nieprawidłowa nazwa przedmiotu");
         }
-        inventory.merge(name, count, Integer::sum);
+        inventory.add(name, count, Integer::sum);
     }
 
     void addItem(String name){

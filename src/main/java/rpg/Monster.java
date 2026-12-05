@@ -1,6 +1,6 @@
 package rpg;
 
-public class Monster extends GameCharacter {
+public abstract class Monster extends GameCharacter {
 
     private final int experienceReward;
 
