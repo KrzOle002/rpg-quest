@@ -57,7 +57,7 @@ public abstract class Hero extends GameCharacter {
 
     public void useItem(String name) {
         for (Usable item : inventory) {
-            if (hasItem(name)) {
+            if (item.getName().equals(name)) {
                 item.use(this);
                 inventory.remove(item);
                 return;

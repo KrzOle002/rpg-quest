@@ -22,7 +22,7 @@ public class Dungeon {
                 System.out.println("\n Przegrana!");
                 break;
             }
-            if (hero.getLifePoints() <= hero.getMaxLifePoints() / 2) {
+            if (hero.getLifePoints() <= hero.getMaxLifePoints() / 2 && hero.hasItem("Mikstura")) {
                 hero.useItem("Mikstura");
             }
             defeatedMonsters++;
