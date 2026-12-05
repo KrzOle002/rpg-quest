@@ -11,20 +11,12 @@ public class Warrior extends Hero {
     }
 
     @Override
-    public void attack(GameCharacter target) {
-        int damage = getStrength();
-        if (random.nextInt(4) == 0) {
-            damage = damage * 2;
-            System.out.println("\nKRYTYK!");
-        }
-        target.takeDamage(damage);
-        System.out.println(
-                this.getName() + " atakuje " + target.getName() + " za " + damage + " obrażeń!");
-    }
-
-    @Override
     protected int calculateDamage() {
-        return 0;
+        if (random.nextInt(4) == 0) {
+            System.out.println("KRYTYK!");
+            return getStrength() * 2;
+        }
+        return getStrength();
     }
 
 }

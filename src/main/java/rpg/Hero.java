@@ -32,9 +32,8 @@ public abstract class Hero extends GameCharacter {
             }
             System.out.println(this);
             System.out.println(monster);
-            if (monster instanceof Regenerating r) {
-                r.regenerate();
-            }
+            regenerateIfPossible(this);
+            regenerateIfPossible(monster);
             round++;
         }
         if (this.isAlive()) {
@@ -45,36 +44,25 @@ public abstract class Hero extends GameCharacter {
         }
     }
 
-    void addItem(String name, int count) {
-        if (count < 0) {
-            throw new IllegalArgumentException("Przedmioty nie mogą być ujemne");
-        }
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Nieprawidłowa nazwa przedmiotu");
-        }
-        inventory.add(name, count, Integer::sum);
+    public void addItem(Usable item) {
+        inventory.add(item);
     }
 
-    void addItem(String name){
-        addItem(name,1);
-    }
-
-    void useItem(String name) {
-        if (hasItem(name)) {
-            switch (name) {
-                case "Mikstura":
-                    this.heal(30);
-                    System.out.println("\nUleczono " + this.getName() + " do poziomu " + this.getLifePoints());
-                    break;
+    public void useItem(String name) {
+        for (Usable item : inventory) {
+            if (item.getName().equals(name)) {
+                item.use(this);
+                inventory.remove(item);
+                return;
             }
-            inventory.merge(name, -1, Integer::sum);
-        } else {
-            System.out.println("Nie masz przedmiotu w ekwipunku");
         }
+        System.out.println("Brak przedmiotu: " + name);
     }
 
-    boolean hasItem(String name) {
-        return inventory.getOrDefault(name, 0) > 0;
+    private void regenerateIfPossible(GameCharacter character) {
+        if (character.isAlive() && character instanceof Regenerating r) {
+            r.regenerate();
+        }
     }
 
     @Override

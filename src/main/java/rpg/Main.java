@@ -25,11 +25,11 @@ public class Main {
         dungeon.addMonster(goblin2);
         dungeon.addMonster(troll2);
 
-        aragorn.addItem("Mikstura", 2);
-        aragorn.addItem("Mikstura");
+        aragorn.addItem(new HealthPotion("Mikstura", 30));
+        aragorn.addItem(new HealthPotion("Mikstura", 30));
 
-        gandalf.addItem("Mikstura", 2);
-        gandalf.addItem("Mikstura");
+        gandalf.addItem(new HealthPotion("Mikstura", 30));
+        gandalf.addItem(new HealthPotion("Mikstura", 30));
 
         party.add(gandalf);
         party.add(aragorn);

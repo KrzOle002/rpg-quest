@@ -17,4 +17,9 @@ public abstract class Monster extends GameCharacter {
     public String toString() {
         return super.toString() + " Nagroda: " + this.experienceReward + " XP";
     }
+
+    @Override
+    protected int calculateDamage() {
+        return getStrength();
+    }
 }

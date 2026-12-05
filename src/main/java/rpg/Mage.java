@@ -1,39 +1,29 @@
 package rpg;
 
 public class Mage extends Hero implements Regenerating {
-
     private static final int SPELL_COST = 10;
-    private int mana = 30;
+    private static final int MAX_MANA = 30;
+    private static final int MANA_REGEN = 5;
+
+    private int mana = MAX_MANA;
 
     public Mage(String name, int lifePoints, int strength) {
         super(name, lifePoints, strength);
     }
 
     @Override
-    public void attack(GameCharacter target) {
-        int damage = getStrength();
-        if (mana >= SPELL_COST) {
-            damage = damage * 2;
-            System.out.println("\nAtak magiczny!");
-            mana = mana - SPELL_COST;
-        } else {
-            damage = damage / 2;
-            System.out.println("\nBrak many atak kosturem!");
-        }
-        target.takeDamage(damage);
-        System.out.println(
-                this.getName() + " atakuje " + target.getName() + " za " + damage + " obrażeń!");
-    }
-
-
-
-    @Override
     protected int calculateDamage() {
-        return 0;
+        if (mana >= SPELL_COST) {
+            mana -= SPELL_COST;
+            System.out.println("Atak magiczny! (mana: " + mana + ")");
+            return getStrength() * 2;
+        }
+        System.out.println("Brak many, atak kosturem!");
+        return getStrength() / 2;
     }
 
     @Override
     public void regenerate() {
-        mana = Math.min(mana + 5, 30);
+        mana = Math.min(MAX_MANA, mana + MANA_REGEN);
     }
 }

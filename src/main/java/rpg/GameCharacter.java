@@ -35,7 +35,8 @@ public abstract class GameCharacter {
     }
 
     public void attack(GameCharacter target) {
-        target.calculateDamage();
+        int damage = calculateDamage();
+        target.takeDamage(damage);
         System.out.println(
                 this.getName() + " atakuje " + target.getName() + " za " + strength + " obrażeń!");
     }
