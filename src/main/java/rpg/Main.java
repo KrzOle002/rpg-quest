@@ -27,8 +27,9 @@ public class Main {
 
         aragorn.addItem(new HealthPotion("Mikstura", 30));
         aragorn.addItem(new HealthPotion("Mikstura", 30));
+        aragorn.addItem(new ManaPotion("Eliksir", 20));
 
-        gandalf.addItem(new HealthPotion("Mikstura", 30));
+        gandalf.addItem(new ManaPotion("Eliksir", 20));
         gandalf.addItem(new HealthPotion("Mikstura", 30));
 
         party.add(gandalf);

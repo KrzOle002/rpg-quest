@@ -24,6 +24,18 @@ public class Mage extends Hero implements Regenerating {
 
     @Override
     public void regenerate() {
-        mana = Math.min(MAX_MANA, mana + MANA_REGEN);
+        restoreMana(MANA_REGEN);
     }
+
+    public void restoreMana(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Mana nie może być ujemna");
+        }
+        mana = Math.min(MAX_MANA, mana + amount);
+    }
+
+    public boolean isLowMana() {
+        return mana < SPELL_COST;
+    }
+
 }
