@@ -25,7 +25,7 @@ public class Dungeon {
             if (hero.getLifePoints() <= hero.getMaxLifePoints() / 2 && hero.hasItem("Mikstura")) {
                 hero.useItem("Mikstura");
             }
-            if (hero instanceof Mage mage && mage.isLowMana()) {
+            if (hero instanceof Mage mage && mage.isLowMana() && mage.hasItem("Eliksir")) {
                 mage.useItem("Eliksir");
             }
             defeatedMonsters++;
